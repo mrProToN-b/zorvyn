@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --surface: 255 255 255;
+    --surface-elevated: 255 255 255;
+    --border: 226 232 240;
+    --text-primary: 15 23 42;
+    --text-muted: 100 116 139;
+    --primary: 99 102 241;
+    --primary-light: 238 242 255;
+    --income: 16 185 129;
+    --income-light: 236 253 245;
+    --expense: 239 68 68;
+    --expense-light: 254 242 242;
+    --warning: 245 158 11;
+    --warning-light: 255 251 235;
+  }
+
+  .dark {
+    --background: 10 12 20;
+    --surface: 17 20 35;
+    --surface-elevated: 24 28 48;
+    --border: 38 44 68;
+    --text-primary: 241 245 249;
+    --text-muted: 100 116 139;
+    --primary: 129 140 248;
+    --primary-light: 30 32 70;
+    --income: 52 211 153;
+    --income-light: 6 40 30;
+    --expense: 248 113 113;
+    --expense-light: 45 10 10;
+    --warning: 251 191 36;
+    --warning-light: 45 35 5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: rgb(var(--background));
+    color: rgb(var(--text-primary));
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    border-radius: 0.75rem;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .dark .card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .btn-primary {
+    background-color: rgb(var(--primary));
+    color: white;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-secondary {
+    background-color: rgb(var(--surface-elevated));
+    border: 1px solid rgb(var(--border));
+    color: rgb(var(--text-primary));
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgb(var(--primary));
+    color: rgb(var(--primary));
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.97);
+  }
+
+  .badge-income {
+    background-color: rgb(var(--income-light));
+    color: rgb(var(--income));
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-expense {
+    background-color: rgb(var(--expense-light));
+    color: rgb(var(--expense));
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .input-field {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: rgb(var(--text-primary));
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: rgb(var(--primary));
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+
+  .input-field::placeholder {
+    color: rgb(var(--text-muted));
+  }
+
+  .select-field {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: rgb(var(--text-primary));
+    transition: border-color 0.15s ease;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  .select-field:focus {
+    outline: none;
+    border-color: rgb(var(--primary));
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.15s ease;
+  }
+
+  .modal-content {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    border-radius: 1rem;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 28rem;
+    animation: scaleIn 0.15s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .row-enter {
+    animation: rowFadeIn 0.2s ease;
+  }
+
+  @keyframes rowFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
